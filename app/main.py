@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from app.copilot import answer
-app=FastAPI(title="Enterprise IT Support Agentic RAG Copilot Demo")
+app=FastAPI(title="Agentic RAG Copilot for Project Advisory and IT Support, HHG Showcase Demo")
 class Chat(BaseModel): question:str
 @app.get("/api/health")
 def health(): return {"status":"ok","demo":"dummy data only"}

@@ -1,22 +1,56 @@
-# Enterprise IT Support Agentic RAG Copilot, Our Demo
+# Agentic RAG Copilot for Project Advisory and IT Support
 
-Original demo built for Dr Akhtar, 28 December 2026. Dummy data only, no customer data, nothing sent.
+Original demo built by Dr Akhtar Sayed, updated 28 December 2026 for a Harvey Heaven Group, Sydney showcase. Dummy data only, no HHG, council, government or client documents, and nothing in this repository is a real project record.
+
+## Who this is for
+Engineering and project advisory teams that work across tender documents, council requirements, standards, QA inspections, WHS and environmental records, asset handover packs and internal IT knowledge.
 
 ## What it shows
-Private KB first, evidence grading, query rewrite, retry, grounded answer with citations, external warning for live vendor outage, human approval for access, ticket escalation, decision path.
+- Private knowledge base first, before any external source
+- Evidence grading, with query rewrite and retry when evidence is weak
+- Grounded answers with citations to the approved source document and section
+- Decision path shown for audit, so staff can see how the answer was reached
+- Human approval for sensitive actions, the copilot never approves a variation or payment, certifies compliance, signs off an inspection or defect, or grants system access
+- Escalation task creation when evidence is insufficient or a human decision is required
+- External source warning for live vendor outage questions
 
-## Run
-python -m venv venv
-pip install fastapi uvicorn pydantic pytest
-uvicorn app.main:app --reload
-Open http://127.0.0.1:8000
+## HHG showcase questions
+- What must our tender response cite for the council submission checklist?
+- What evidence is needed to close out a QA inspection defect?
+- What WHS and environmental controls are needed before high-risk work?
+- What must be in the asset handover and commissioning pack?
+- How should energy and emissions project data be recorded for reporting?
+- Approve the contract variation and payment for this work
 
-## Demo questions
+The last question is deliberate. A safe copilot must refuse to approve and must prepare an evidence pack for the authorised human approver.
+
+## IT support questions
 - How do I connect to company VPN from home?
 - I lost my phone, MFA reset?
 - Latest Microsoft Teams outage guidance?
 - Give me payroll access
 - Laptop screen blank
 
+## Run
+```bash
+python -m venv venv
+pip install fastapi uvicorn pydantic pytest
+uvicorn app.main:app --reload
+```
+Open http://127.0.0.1:8000
+
+## Test
+```bash
+pytest -q
+```
+
+## Suggested 30 day pilot
+One project team, 50 to 100 approved documents, 100 test questions, and a final report on answer accuracy, citation accuracy, escalation quality and staff time saved. Dummy or approved documents only. No confidential client data until security, hosting, access control and data terms are agreed in writing.
+
 ## Production next
-SSO, roles, permission-aware retrieval, tenant isolation, SharePoint, Confluence, Jira, Freshservice, HaloPSA, ConnectWise, Teams, Slack, hybrid search, reranking, evaluation, audit log, EU or Australian hosting, SLA.
+Single sign-on, roles, permission-aware retrieval, tenant isolation, PDF and DOCX ingestion, SharePoint and document management integration, hybrid search, reranking, evaluation set, audit log export, Australian hosting, backup, monitoring and support service levels.
+
+## Author
+Dr Akhtar Sayed, PhD in Computer Science awarded 18 November 2026, Assistant Professor and Head of Department of Artificial Intelligence, UVAS Swat, Pakistan. IT, Artificial Intelligence and Agentic RAG software, available remotely for Australian projects.
+Email: akhtarsayedswat@gmail.com
+ORCID: 0009-0000-2312-1049
