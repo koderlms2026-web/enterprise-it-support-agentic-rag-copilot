@@ -32,13 +32,26 @@ The last question is deliberate. A safe copilot must refuse to approve and must 
 - Give me payroll access
 - Laptop screen blank
 
-## Run
+## Run locally
+First install Python 3.11 or newer and Git, then clone this private repository after signing in to GitHub.
 ```bash
+git clone https://github.com/koderlms2026-web/enterprise-it-support-agentic-rag-copilot.git
+cd enterprise-it-support-agentic-rag-copilot
 python -m venv venv
-pip install fastapi uvicorn pydantic pytest
+```
+Windows PowerShell:
+```powershell
+venv\Scripts\activate
+pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
-Open http://127.0.0.1:8000
+macOS or Linux:
+```bash
+source venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+Open http://127.0.0.1:8000 in your browser. Stop the server with Ctrl+C. If you already cloned the repository, run `git pull` first to get the latest enterprise UI.
 
 ## Test
 ```bash
