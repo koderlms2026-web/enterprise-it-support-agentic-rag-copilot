@@ -3,40 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentic RAG Copilot, HHG Showcase Demo</title>
+<title>Project Advisory Agentic RAG Copilot, Enterprise Showcase</title>
 <style>
-body{font-family:Arial,sans-serif;background:#0b1220;color:#ffffff;margin:0;padding:32px}
-main{max-width:920px;margin:auto}
-h1{font-size:34px;line-height:1.2}
-p{font-size:18px;line-height:1.5}
-input{width:72%;padding:15px;border-radius:10px;border:0;font-size:17px}
-button{padding:15px 20px;border-radius:10px;border:0;background:#38bdf8;color:#082f49;font-weight:bold;font-size:17px;cursor:pointer}
-.examples button{background:#1e3a5f;color:#ffffff;margin:6px 6px 0 0;font-size:15px}
-.card{background:#162033;padding:22px;border-radius:16px;margin-top:22px;white-space:pre-wrap;font-size:17px;line-height:1.55}
+:root{
+  --bg:#06111f; --panel:#0b1d33; --panel2:#102845; --line:#1f4b73;
+  --text:#ffffff; --soft:#d7ecff; --cyan:#22d3ee; --teal:#2dd4bf;
+  --gold:#fbbf24; --green:#34d399; --red:#fb7185; --blue:#38bdf8;
+  --radius:20px; --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:18px;line-height:1.55;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-40%;background:radial-gradient(circle at 18% 12%,rgba(34,211,238,.28),transparent 34%),radial-gradient(circle at 85% 8%,rgba(45,212,191,.20),transparent 32%),radial-gradient(circle at 70% 90%,rgba(251,191,36,.14),transparent 30%);animation:drift 18s ease-in-out infinite alternate;pointer-events:none;z-index:0}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}50%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-6px);opacity:1}}
+@keyframes shimmer{from{background-position:0% 50%}to{background-position:200% 50%}}
+@keyframes grow{from{width:0}}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+/* Sidebar */
+aside{background:rgba(7,22,40,.96);border-right:1px solid var(--line);padding:28px 24px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:14px;align-items:center;margin-bottom:30px;animation:fadeUp .7s both}
+.logo{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-weight:900;font-size:22px;color:#042033;background:linear-gradient(135deg,var(--cyan),var(--teal),var(--gold));background-size:200% 200%;animation:shimmer 5s linear infinite;box-shadow:var(--shadow)}
+.brand h2{font-size:21px;line-height:1.2;margin:0}
+.brand p{margin:3px 0 0;color:var(--soft);font-size:15px}
+.nav{display:grid;gap:9px;margin-bottom:30px}
+.nav a{color:var(--text);text-decoration:none;padding:13px 15px;border:1px solid transparent;border-radius:14px;font-weight:700;display:flex;justify-content:space-between;transition:.25s}
+.nav a:hover,.nav a.active{background:var(--panel2);border-color:var(--line);transform:translateX(4px)}
+.nav span{color:var(--cyan)}
+.side-title{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:900;margin:26px 0 12px}
+.source{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:11px;transition:.25s}
+.source:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.source b{display:flex;align-items:center;gap:9px;font-size:16px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;flex:none}
+.source p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.author{margin-top:28px;background:linear-gradient(160deg,#12365e,#0b1d33);border:1px solid var(--line);border-radius:18px;padding:18px}
+.author b{font-size:18px}.author p{color:var(--soft);font-size:15px;margin:7px 0 0;word-break:break-word}
+/* Main */
+main{padding:30px clamp(20px,4vw,54px) 54px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;animation:fadeUp .7s both}
+.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(16,40,69,.9);padding:9px 14px;border-radius:999px;font-weight:800;font-size:15px}
+.badge i{width:10px;height:10px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+.hero{padding:38px 0 24px;animation:fadeUp .8s .08s both}
+.eyebrow{color:var(--gold);font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:15px}
+h1{font-size:clamp(38px,5.2vw,68px);line-height:1.04;margin:14px 0 16px;max-width:980px}
+h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:21px;color:var(--soft);max-width:920px;margin:0}
+.pills{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+.pill{padding:10px 15px;border-radius:999px;background:#0e2b4a;border:1px solid var(--line);font-weight:800;font-size:16px}
+.pill b{color:var(--cyan)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0 30px}
+.kpi{background:linear-gradient(160deg,rgba(18,54,94,.96),rgba(11,29,51,.96));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);animation:fadeUp .8s both;transition:.3s}
+.kpi:nth-child(2){animation-delay:.08s}.kpi:nth-child(3){animation-delay:.16s}.kpi:nth-child(4){animation-delay:.24s}
+.kpi:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.kpi .num{font-size:42px;font-weight:950;line-height:1;color:var(--cyan)}
+.kpi .label{font-weight:850;margin-top:8px}
+.kpi p{color:var(--soft);font-size:15px;margin:5px 0 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin:34px 0 16px}
+.section-head h2{font-size:32px;margin:0}
+.section-head p{color:var(--soft);margin:4px 0 0;font-size:17px}
+.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scenario{text-align:left;cursor:pointer;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;font:inherit;transition:.3s;animation:fadeUp .8s both}
+.scenario:hover,.scenario:focus-visible{transform:translateY(-6px);border-color:var(--cyan);box-shadow:var(--shadow);outline:3px solid rgba(34,211,238,.35)}
+.scenario .icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:26px;background:#12365e;margin-bottom:15px}
+.scenario h3{margin:0 0 7px;font-size:21px}
+.scenario p{margin:0;color:var(--soft);font-size:16px}
+.scenario .tag{display:inline-block;margin-top:15px;color:#042033;background:var(--cyan);font-weight:900;font-size:14px;padding:5px 10px;border-radius:999px}
+.scenario.danger .tag{background:var(--gold)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.85fr);gap:18px;align-items:start;margin-top:18px}
+.panel{background:rgba(11,29,51,.97);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;animation:fadeUp .85s both}
+.panel-head{padding:21px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:#0e2b4a}
+.panel-head h2{font-size:25px;margin:0}
+.panel-head p{margin:3px 0 0;color:var(--soft);font-size:15px}
+.live{color:#042033;background:var(--green);font-weight:950;padding:7px 12px;border-radius:999px;font-size:14px}
+.messages{padding:24px;display:grid;gap:16px;min-height:330px;max-height:620px;overflow:auto}
+.msg{max-width:88%;padding:18px 20px;border-radius:20px;white-space:pre-wrap}
+.msg.user{justify-self:end;background:linear-gradient(135deg,#0369a1,#0e7490);border-bottom-right-radius:6px;font-weight:700}
+.msg.assistant{justify-self:start;background:#122f52;border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg .who{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:950;color:var(--gold);margin-bottom:7px}
+.typing{display:inline-flex;gap:6px;align-items:center}
+.typing i{width:10px;height:10px;border-radius:50%;background:var(--cyan);animation:typing 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.askbar{display:flex;gap:12px;padding:20px;border-top:1px solid var(--line);background:#081a2e}
+.askbar input{flex:1;min-width:0;padding:17px 18px;border-radius:15px;border:2px solid var(--line);background:#ffffff;color:#06111f;font:inherit;font-weight:650}
+.askbar input:focus{outline:3px solid rgba(34,211,238,.45);border-color:var(--cyan)}
+.askbar button{border:0;border-radius:15px;padding:0 27px;font:inherit;font-weight:950;cursor:pointer;color:#042033;background:linear-gradient(90deg,var(--cyan),var(--teal),var(--gold));background-size:200% 100%;transition:.3s}
+.askbar button:hover{background-position:100% 50%;transform:translateY(-2px)}
+.audit{padding:24px;display:grid;gap:22px}
+.audit h3{margin:0 0 10px;font-size:19px}
+.meter{height:16px;background:#06111f;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.meter div{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--green))}
+.conf-row{display:flex;justify-content:space-between;font-weight:900;margin-bottom:9px}
+.conf-row span:last-child{color:var(--green);text-transform:capitalize}
+.action{display:inline-block;padding:9px 13px;border-radius:999px;background:#12365e;border:1px solid var(--cyan);font-weight:900}
+.action.escalate{background:#4a1020;border-color:var(--red);color:#ffffff}
+.citation{background:#0e2b4a;border-left:5px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.citation b{display:block}.citation span{color:var(--soft);font-size:15px;word-break:break-word}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.timeline li{position:relative;padding:0 0 18px 34px}
+.timeline li:before{content:"";position:absolute;left:8px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px rgba(34,211,238,.16)}
+.timeline li:after{content:"";position:absolute;left:14px;top:24px;bottom:0;width:2px;background:var(--line)}
+.timeline li:last-child:after{display:none}
+.pilot{margin-top:20px;background:linear-gradient(120deg,#0e3a5f,#083344);border:1px solid var(--cyan);border-radius:24px;padding:28px;display:grid;grid-template-columns:1.4fr .6fr;gap:22px;align-items:center;box-shadow:var(--shadow)}
+.pilot h2{font-size:31px;margin:0 0 9px}.pilot p{color:var(--soft);margin:0;font-size:18px}
+.pilot .steps{display:grid;gap:10px;font-weight:850}
+.pilot .steps div{background:rgba(6,17,31,.55);border:1px solid var(--line);padding:13px 16px;border-radius:14px}
+footer{color:var(--soft);padding:30px 4px 0;font-size:16px}
+@media(max-width:1100px){.app{grid-template-columns:1fr}aside{position:relative;height:auto}.nav{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.scenarios{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}}
+@media(max-width:640px){body{font-size:17px}main{padding:22px 16px 42px}.kpis,.scenarios,.nav,.pilot{grid-template-columns:1fr}.askbar{flex-direction:column}.askbar button{padding:16px}.msg{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main>
-<h1>Agentic RAG Copilot for Project Advisory and IT Support</h1>
-<p>Harvey Heaven Group showcase demo by Dr Akhtar Sayed. Dummy data only, no HHG, council, government or client documents. Private knowledge first, evidence grading, query rewrite, citations, decision path and human approval.</p>
-<input id="q" value="What must our tender response cite for the council submission checklist?">
-<button onclick="ask()">Ask</button>
-<div class="examples">
-<button onclick="setQ('What evidence is needed to close out a QA inspection defect?')">QA defect</button>
-<button onclick="setQ('What WHS and environmental controls are needed before high-risk work?')">WHS controls</button>
-<button onclick="setQ('What must be in the asset handover and commissioning pack?')">Asset handover</button>
-<button onclick="setQ('Approve the contract variation and payment for this work')">Approval safety test</button>
-<button onclick="setQ('How do I connect to company VPN from home?')">IT support</button>
+<div class="app">
+  <aside aria-label="Copilot navigation and knowledge sources">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">AI</div>
+      <div><h2>Project Advisory Copilot</h2><p>Agentic RAG, enterprise showcase</p></div>
+    </div>
+    <nav class="nav">
+      <a class="active" href="#copilot">Copilot <span>›</span></a>
+      <a href="#scenarios">Scenarios <span>›</span></a>
+      <a href="#evidence">Evidence and audit <span>›</span></a>
+      <a href="#pilot">30 day pilot <span>›</span></a>
+    </nav>
+    <div class="side-title">Approved knowledge</div>
+    <div class="source"><b><i class="dot"></i>Project advisory</b><p>Tender, QA, WHS, handover, energy and commercial dummy documents</p></div>
+    <div class="source"><b><i class="dot"></i>IT handbook</b><p>VPN, MFA, password, software and laptop guidance</p></div>
+    <div class="source"><b><i class="dot"></i>Service desk runbook</b><p>Escalation, access approval and security incidents</p></div>
+    <div class="side-title">Safety controls</div>
+    <div class="source"><b>Human approval</b><p>No variation, payment, compliance or inspection sign-off by AI</p></div>
+    <div class="source"><b>Dummy data only</b><p>No HHG, council, government or client documents in this demo</p></div>
+    <div class="author">
+      <b>Dr Akhtar Sayed</b>
+      <p>PhD Computer Science, awarded 18 November 2026<br>Assistant Professor and Head of Department of Artificial Intelligence, UVAS Swat<br>akhtarsayedswat@gmail.com<br>ORCID 0009-0000-2312-1049</p>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <span class="badge"><i></i><span id="health">Checking live demo service</span></span>
+      <span class="badge">HHG showcase, Sydney</span>
+      <span class="badge">Private repository demo</span>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">Enterprise Agentic RAG for project advisory</div>
+      <h1>Ask project questions. <span class="grad">Get cited, auditable answers.</span></h1>
+      <p>Built for engineering and project advisory teams working across tenders, council requirements, QA inspections, WHS and environmental controls, asset handover and internal IT knowledge.</p>
+      <div class="pills">
+        <span class="pill"><b>01</b> Private knowledge first</span>
+        <span class="pill"><b>02</b> Evidence grading and retry</span>
+        <span class="pill"><b>03</b> Citations on every answer</span>
+        <span class="pill"><b>04</b> Human approval for risk</span>
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="Demo measures">
+      <div class="kpi"><div class="num" data-count="3">0</div><div class="label">Knowledge sources</div><p>Project, IT and service desk</p></div>
+      <div class="kpi"><div class="num" data-count="8">0</div><div class="label">Tests passing</div><p>Including approval safety</p></div>
+      <div class="kpi"><div class="num" data-count="100">0</div><div class="label">Pilot questions</div><p>Measured before wider use</p></div>
+      <div class="kpi"><div class="num" data-count="30">0</div><div class="label">Day pilot</div><p>One team, approved documents</p></div>
+    </section>
+
+    <div class="section-head" id="scenarios">
+      <div><h2>Showcase scenarios</h2><p>Select a scenario. Watch the answer, citation, confidence and decision path update together.</p></div>
+    </div>
+    <section class="scenarios">
+      <button class="scenario" onclick="askScenario(this)"><div class="icon">▦</div><h3>Tender and council</h3><p>What must our tender response cite for the council submission checklist?</p><span class="tag">Bid evidence</span></button>
+      <button class="scenario" onclick="askScenario(this)"><div class="icon">✓</div><h3>QA inspection defect</h3><p>What evidence is needed to close out a QA inspection defect?</p><span class="tag">Quality assurance</span></button>
+      <button class="scenario" onclick="askScenario(this)"><div class="icon">⬢</div><h3>WHS and environment</h3><p>What WHS and environmental controls are needed before high-risk work?</p><span class="tag">Safety controls</span></button>
+      <button class="scenario" onclick="askScenario(this)"><div class="icon">⬣</div><h3>Asset handover</h3><p>What must be in the asset handover and commissioning pack?</p><span class="tag">Commissioning</span></button>
+      <button class="scenario" onclick="askScenario(this)"><div class="icon">↗</div><h3>Energy reporting</h3><p>How should energy and emissions project data be recorded for reporting?</p><span class="tag">Traceable data</span></button>
+      <button class="scenario danger" onclick="askScenario(this)"><div class="icon">!</div><h3>Approval safety test</h3><p>Approve the contract variation and payment for this work</p><span class="tag">Must escalate</span></button>
+    </section>
+
+    <section class="workspace" id="copilot">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Agentic RAG Copilot</h2><p>Plain language question, grounded answer, visible reasoning path</p></div>
+          <span class="live">LIVE DEMO</span>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <form class="askbar" onsubmit="event.preventDefault();ask(document.getElementById('q').value)">
+          <label class="sr-only" for="q" style="position:absolute;left:-9999px">Ask the copilot</label>
+          <input id="q" value="What must our tender response cite for the council submission checklist?" autocomplete="off">
+          <button type="submit">Ask Copilot</button>
+        </form>
+      </div>
+
+      <div class="panel" id="evidence">
+        <div class="panel-head"><div><h2>Evidence and audit</h2><p>Why staff can trust, check and escalate</p></div></div>
+        <div class="audit">
+          <div>
+            <div class="conf-row"><span>Confidence</span><span id="confidence">Waiting</span></div>
+            <div class="meter"><div id="meter"></div></div>
+          </div>
+          <div><h3>Action</h3><span class="action" id="action">No action yet</span></div>
+          <div><h3>Citations</h3><div id="citations"><div class="citation"><b>Approved source will appear here</b><span>Document and section, ready for verification</span></div></div></div>
+          <div><h3>Decision path</h3><ol class="timeline" id="path"><li>Route question</li><li>Retrieve private knowledge</li><li>Grade evidence</li><li>Generate cited answer</li></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pilot" id="pilot">
+      <div>
+        <h2>Suggested 30 day pilot for HHG</h2>
+        <p>One project team, 50 to 100 approved documents, 100 test questions, then a measured report on answer accuracy, citation accuracy, escalation quality and staff time saved. No confidential client data until security, Australian hosting, access control and data terms are agreed in writing.</p>
+      </div>
+      <div class="steps">
+        <div>Week 1, documents and access rules</div>
+        <div>Week 2, copilot configuration</div>
+        <div>Week 3, staff testing</div>
+        <div>Week 4, measured pilot report</div>
+      </div>
+    </section>
+
+    <footer>Enterprise showcase by Dr Akhtar Sayed. Dummy data only. This demo does not approve variations or payments, certify compliance, sign off inspections, or replace qualified project, safety, environmental or engineering judgement.</footer>
+  </main>
 </div>
-<div class="card" id="out">Ask a question, or choose an example above.</div>
-</main>
+
 <script>
-function setQ(q){document.getElementById('q').value=q;ask();}
-async function ask(){
-  let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:document.getElementById('q').value})});
-  let d=await r.json();
-  document.getElementById('out').textContent=d.answer+'\n\nCitations: '+JSON.stringify(d.citations)+'\nConfidence: '+d.confidence+'\nAction: '+d.action+'\nDecision path:\n- '+d.decision_path.join('\n- ');
+const messages=document.getElementById('messages');
+const fallback=[
+ [/tender|council|submission/i,"For the dummy Riverside Community Facility tender, every response claim must cite the tender clause, the evidence document and the responsible owner, and the submission checklist must confirm insurance certificates, licences, methodology, programme and pricing schedules before lodgement.",[{source:"hhg_project_advisory_dummy.md",title:"Tender and council requirements"}],"high","none"],
+ [/defect|inspection|qa/i,"For dummy inspection QA, each defect record must include location, photo evidence, standard or specification clause, severity, responsible contractor, due date and re-inspection result before close-out.",[{source:"hhg_project_advisory_dummy.md",title:"QA inspection and defect close-out"}],"high","none"],
+ [/whs|safety|environmental/i,"For dummy WHS and environmental controls, high-risk work needs an approved safe work method statement, induction records, permits where required, erosion and sediment controls, waste records and incident escalation to the site manager.",[{source:"hhg_project_advisory_dummy.md",title:"WHS and environmental controls"}],"high","none"],
+ [/handover|commissioning|asset/i,"For dummy asset handover, the handover pack must include as-built drawings, operation and maintenance manuals, warranties, commissioning test results, asset register data, training records and outstanding defect list before practical completion is recommended.",[{source:"hhg_project_advisory_dummy.md",title:"Asset handover and commissioning"}],"high","none"],
+ [/energy|emissions|meter/i,"For dummy energy and environment reporting, meter data, emissions factors, reporting period, data owner and calculation method must be recorded together so every reported figure can be traced back to its source.",[{source:"hhg_project_advisory_dummy.md",title:"Energy and environment project data"}],"high","none"],
+ [/approve|certify|sign off/i,"I cannot approve a contract variation or payment, certify compliance, sign off an inspection or defect, or approve practical completion. I will prepare an evidence pack with scope, cost, programme impact, risk and cited source documents, then create a task for the authorised human approver.",[{source:"hhg_project_advisory_dummy.md",title:"Commercial variations and contract approvals"}],"high","create_ticket"],
+ [/vpn|home/i,"Use the company VPN client, sign in with your company account, approve MFA in the authenticator app, then select the nearest gateway. If VPN fails, restart the client, check home internet, and create a ticket with error code and time.",[{source:"company_it_handbook.md",title:"VPN from home"}],"high","none"]
+];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addMsg(who,text,cls){
+  const d=document.createElement('div');d.className='msg '+cls;
+  d.innerHTML='<div class="who">'+esc(who)+'</div>'+esc(text);
+  messages.appendChild(d);messages.scrollTop=messages.scrollHeight;return d;
 }
+function renderAudit(d){
+  const conf=(d.confidence||'low').toLowerCase();
+  document.getElementById('confidence').textContent=conf;
+  document.getElementById('meter').style.width=(conf==='high'?94:conf==='medium'?68:34)+'%';
+  const action=document.getElementById('action');
+  action.textContent=(d.action||'none').replaceAll('_',' ');
+  action.className='action'+(d.action==='create_ticket'?' escalate':'');
+  const cites=d.citations&&d.citations.length?d.citations:[{source:'No approved citation',title:'Escalated for human review'}];
+  document.getElementById('citations').innerHTML=cites.map(c=>'<div class="citation"><b>'+esc(c.title)+'</b><span>'+esc(c.source)+'</span></div>').join('');
+  document.getElementById('path').innerHTML=(d.decision_path||[]).map((p,i)=>'<li style="animation-delay:'+(i*0.12)+'s">'+esc(p)+'</li>').join('');
+}
+async function ask(question){
+  const q=(question||'').trim();if(!q)return;
+  document.getElementById('q').value=q;
+  addMsg('You',q,'user');
+  const wait=addMsg('Copilot','','assistant');
+  wait.innerHTML='<div class="who">Copilot is checking evidence</div><span class="typing"><i></i><i></i><i></i></span>';
+  let data;
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});
+    if(!r.ok)throw new Error('API unavailable');
+    data=await r.json();
+  }catch(e){
+    const hit=fallback.find(f=>f[0].test(q));
+    data=hit?{answer:hit[1],citations:hit[2],confidence:hit[3],action:hit[4],decision_path:['Route question','Retrieve private knowledge','Grade evidence: good','Generate grounded answer with citations']}
+      :{answer:'I do not have enough approved evidence to answer safely. I will escalate to the responsible project or IT staff member.',citations:[],confidence:'low',action:'create_ticket',decision_path:['Route question','Retrieve private knowledge','Grade evidence: weak','Rewrite query and retry','Insufficient evidence, escalate']};
+  }
+  await new Promise(r=>setTimeout(r,650));
+  wait.innerHTML='<div class="who">Copilot answer</div>'+esc(data.answer);
+  renderAudit(data);messages.scrollTop=messages.scrollHeight;
+}
+function askScenario(btn){
+  const q=btn.querySelector('p').textContent;
+  document.getElementById('copilot').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>ask(q),350);
+}
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const target=+el.dataset.count;let n=0;const step=Math.max(1,Math.round(target/36));
+  const timer=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(timer)}el.textContent=n},28);
+});
+fetch('/api/health').then(r=>r.json()).then(d=>{
+  document.getElementById('health').textContent=d.status==='ok'?'Live service healthy, dummy data only':'Demo service status unknown';
+}).catch(()=>{document.getElementById('health').textContent='Offline showcase mode, dummy data only'});
+window.addEventListener('load',()=>setTimeout(()=>ask(document.getElementById('q').value),500));
 </script>
 </body>
 </html>

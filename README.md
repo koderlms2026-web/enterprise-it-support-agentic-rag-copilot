@@ -6,6 +6,7 @@ Original demo built by Dr Akhtar Sayed, updated 28 December 2026 for a Harvey He
 Engineering and project advisory teams that work across tender documents, council requirements, standards, QA inspections, WHS and environmental records, asset handover packs and internal IT knowledge.
 
 ## What it shows
+- Enterprise animated dashboard with scenario cards, live chat, confidence meter, citation panel and decision path timeline
 - Private knowledge base first, before any external source
 - Evidence grading, with query rewrite and retry when evidence is weak
 - Grounded answers with citations to the approved source document and section
