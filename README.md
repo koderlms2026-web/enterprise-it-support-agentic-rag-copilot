@@ -6,7 +6,9 @@ Original demo built by Dr Akhtar Sayed, updated 28 December 2026 for a Harvey He
 Engineering and project advisory teams that work across tender documents, council requirements, standards, QA inspections, WHS and environmental records, asset handover packs and internal IT knowledge.
 
 ## What it shows
-- Enterprise animated dashboard with scenario cards, live chat, confidence meter, citation panel and decision path timeline
+- Ultra professional enterprise dashboard with scenario cards, live chat, confidence meter, citation panel and decision path timeline
+- Animated infographics, workflow steps, document coverage bars, pilot measurement donut and pilot KPI target bars, all labelled as pilot targets or demo measures, never measured client results
+- Full favicon set, original SVG copilot mark in cyan, teal and gold on navy, PNG icons, favicon.ico, web manifest and theme colour, served by the app
 - Private knowledge base first, before any external source
 - Evidence grading, with query rewrite and retry when evidence is weak
 - Grounded answers with citations to the approved source document and section
@@ -52,6 +54,20 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 Open http://127.0.0.1:8000 in your browser. Stop the server with Ctrl+C. If you already cloned the repository, run `git pull` first to get the latest enterprise UI.
+
+
+### Windows local PC, step by step
+1. Install Python 3.11 or newer from python.org and tick Add Python to PATH.
+2. Open PowerShell.
+3. Go to the project folder, for example `cd "D:\ai projects\enterprise-it-support-agentic-rag-copilot"`.
+4. Create environment: `python -m venv venv`
+5. Activate: `venv\Scripts\activate`
+6. Install: `pip install -r requirements.txt`
+7. Run: `uvicorn app.main:app --reload --host 127.0.0.1 --port 8000`
+8. Open http://127.0.0.1:8000 in Chrome or Edge.
+9. Stop with Ctrl+C. Next time, activate venv and run step 7 only.
+
+Troubleshooting: if `python` is not recognised, reinstall Python with PATH ticked or use `py -m venv venv`. If port 8000 is busy, use `--port 8001` and open http://127.0.0.1:8001. If PowerShell blocks activation, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then activate again.
 
 ## Test
 ```bash

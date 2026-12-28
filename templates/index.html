@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Advisory Agentic RAG Copilot, Enterprise Showcase</title>
+<meta name="description" content="Enterprise Agentic RAG copilot for project advisory and IT support, with cited answers, evidence grading and human approval. Dummy data only.">
+<meta name="theme-color" content="#06111f">
+<meta name="application-name" content="RAG Copilot">
+<meta name="apple-mobile-web-app-title" content="RAG Copilot">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Project Advisory Agentic RAG Copilot">
+<meta property="og:description" content="Ask project questions. Get cited, auditable answers. Enterprise showcase, dummy data only.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <style>
 :root{
   --bg:#06111f; --panel:#0b1d33; --panel2:#102845; --line:#1f4b73;
@@ -110,21 +125,75 @@ h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--teal),var(--gold));-
 .pilot .steps{display:grid;gap:10px;font-weight:850}
 .pilot .steps div{background:rgba(6,17,31,.55);border:1px solid var(--line);padding:13px 16px;border-radius:14px}
 footer{color:var(--soft);padding:30px 4px 0;font-size:16px}
+
+/* Ultra pro polish and infographics */
+.logo img{width:100%;height:100%;display:block;border-radius:17px}
+.logo{padding:0;overflow:hidden;background:#06111f}
+.glass{background:linear-gradient(155deg,rgba(24,68,112,.88),rgba(9,28,50,.96));border:1px solid rgba(56,189,248,.45);border-radius:24px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.info-note{color:var(--soft);font-size:16px;margin:14px 4px 0}
+.info-note b{color:var(--gold)}
+.workflow{padding:28px 26px 22px;position:relative;overflow:hidden}
+.workflow:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 0%,rgba(34,211,238,.22),transparent 42%),radial-gradient(circle at 92% 100%,rgba(251,191,36,.16),transparent 40%);pointer-events:none}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.flow:before{content:"";position:absolute;left:9%;right:9%;top:37px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--teal),var(--gold));background-size:200% 100%;animation:shimmer 4s linear infinite}
+.step{text-align:center;position:relative;padding:0 4px}
+.step .node{width:74px;height:74px;margin:0 auto 13px;border-radius:22px;display:grid;place-items:center;font-size:32px;font-weight:950;color:#042033;background:linear-gradient(135deg,var(--cyan),var(--teal));box-shadow:0 14px 34px rgba(0,0,0,.45);border:3px solid #d9f7ff;transition:.3s}
+.step:hover .node{transform:translateY(-6px) scale(1.05)}
+.step:nth-child(4) .node{background:linear-gradient(135deg,var(--teal),var(--green))}
+.step:nth-child(5) .node{background:linear-gradient(135deg,var(--gold),#f59e0b)}
+.step .num{color:var(--gold);font-weight:950;letter-spacing:.14em;font-size:14px}
+.step h3{margin:4px 0 6px;font-size:20px}
+.step p{margin:0;color:var(--soft);font-size:15px}
+.info-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:18px;margin-top:18px;align-items:stretch}
+.info-card{padding:26px}
+.info-card h3{margin:0 0 6px;font-size:24px}
+.info-card .sub{color:var(--soft);margin:0 0 20px;font-size:16px}
+.bar-row{margin-bottom:17px}
+.bar-row:last-child{margin-bottom:2px}
+.bar-top{display:flex;justify-content:space-between;gap:12px;font-weight:850;margin-bottom:8px}
+.bar-top span:last-child{color:var(--cyan)}
+.track{height:17px;border-radius:99px;background:#04101f;border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--teal));transition:width 1.25s cubic-bezier(.22,.9,.3,1)}
+.fill.gold{background:linear-gradient(90deg,var(--gold),#f59e0b)}
+.fill.green{background:linear-gradient(90deg,var(--teal),var(--green))}
+.fill.blue{background:linear-gradient(90deg,var(--blue),var(--cyan))}
+body.js .reveal .fill{width:0}
+body.js .reveal.in .fill{width:var(--w)}
+.donut-wrap{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;justify-items:center}
+.donut-wrap .legend{width:100%}
+.donut{position:relative;width:210px;height:210px;margin:auto}
+.donut svg{transform:rotate(-90deg)}
+.donut .ring{fill:none;stroke:#12365e;stroke-width:26}
+.donut .arc{fill:none;stroke:url(#donutGrad);stroke-width:26;stroke-linecap:round;stroke-dasharray:534;stroke-dashoffset:534;transition:stroke-dashoffset 1.5s cubic-bezier(.22,.9,.3,1)}
+body.js .reveal.in .donut .arc,body:not(.js) .donut .arc{stroke-dashoffset:53}
+.donut-centre{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut-centre b{font-size:46px;line-height:1;color:var(--cyan)}
+.donut-centre span{color:var(--soft);font-weight:800;font-size:15px;margin-top:5px}
+.legend{display:grid;gap:12px;font-weight:800}
+.legend div{display:flex;gap:11px;align-items:flex-start}
+.legend i{width:16px;height:16px;border-radius:5px;flex:none;margin-top:4px}
+.legend small{display:block;color:var(--soft);font-weight:650;font-size:15px}
+.kpi-bars{margin-top:18px}
+@media(max-width:1100px){.flow{grid-template-columns:repeat(2,1fr)}.flow:before{display:none}.info-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.flow{grid-template-columns:1fr}.donut-wrap{grid-template-columns:1fr}}
 @media(max-width:1100px){.app{grid-template-columns:1fr}aside{position:relative;height:auto}.nav{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.scenarios{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}}
 @media(max-width:640px){body{font-size:17px}main{padding:22px 16px 42px}.kpis,.scenarios,.nav,.pilot{grid-template-columns:1fr}.askbar{flex-direction:column}.askbar button{padding:16px}.msg{max-width:100%}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}body.js .reveal .fill{width:var(--w)}.donut .arc{stroke-dashoffset:53}}
 </style>
 </head>
 <body>
 <div class="app">
   <aside aria-label="Copilot navigation and knowledge sources">
     <div class="brand">
-      <div class="logo" aria-hidden="true">AI</div>
+      <div class="logo"><img src="/assets/favicon.svg" alt="Agentic RAG Copilot logo" width="58" height="58"></div>
       <div><h2>Project Advisory Copilot</h2><p>Agentic RAG, enterprise showcase</p></div>
     </div>
     <nav class="nav">
       <a class="active" href="#copilot">Copilot <span>›</span></a>
       <a href="#scenarios">Scenarios <span>›</span></a>
+      <a href="#infographics">Infographics <span>›</span></a>
       <a href="#evidence">Evidence and audit <span>›</span></a>
       <a href="#pilot">30 day pilot <span>›</span></a>
     </nav>
@@ -207,6 +276,64 @@ footer{color:var(--soft);padding:30px 4px 0;font-size:16px}
       </div>
     </section>
 
+
+    <div class="section-head" id="infographics">
+      <div><h2>Infographics, how it works and how the pilot is measured</h2><p>Every figure below is a pilot target or a demo measure on dummy data, never a measured client result.</p></div>
+    </div>
+
+    <section class="glass workflow reveal" aria-label="Copilot workflow infographic">
+      <div class="flow">
+        <div class="step"><div class="node" aria-hidden="true">▦</div><div class="num">STEP 01</div><h3>Documents</h3><p>Approved tender, QA, WHS, handover, energy and IT documents only</p></div>
+        <div class="step"><div class="node" aria-hidden="true">⌕</div><div class="num">STEP 02</div><h3>Retrieve</h3><p>Private knowledge first, matched to the question and project context</p></div>
+        <div class="step"><div class="node" aria-hidden="true">◆</div><div class="num">STEP 03</div><h3>Grade evidence</h3><p>Weak evidence triggers a rewritten query and a second search</p></div>
+        <div class="step"><div class="node" aria-hidden="true">❝</div><div class="num">STEP 04</div><h3>Cite</h3><p>Every answer names its source document and section for checking</p></div>
+        <div class="step"><div class="node" aria-hidden="true">✓</div><div class="num">STEP 05</div><h3>Human approval</h3><p>Variations, payments, compliance and sign-off stay with authorised people</p></div>
+      </div>
+    </section>
+
+    <div class="info-grid">
+      <section class="glass info-card reveal" aria-label="Document coverage infographic">
+        <h3>Document coverage in this demo</h3>
+        <p class="sub">Illustrative coverage of the dummy document sections loaded for the showcase. The pilot measures real coverage on approved HHG documents.</p>
+        <div class="bar-row"><div class="bar-top"><span>Tender and council</span><span>92%</span></div><div class="track"><div class="fill" style="--w:92%"></div></div></div>
+        <div class="bar-row"><div class="bar-top"><span>QA inspection and defects</span><span>88%</span></div><div class="track"><div class="fill blue" style="--w:88%"></div></div></div>
+        <div class="bar-row"><div class="bar-top"><span>WHS and environment</span><span>90%</span></div><div class="track"><div class="fill green" style="--w:90%"></div></div></div>
+        <div class="bar-row"><div class="bar-top"><span>Asset handover and commissioning</span><span>86%</span></div><div class="track"><div class="fill" style="--w:86%"></div></div></div>
+        <div class="bar-row"><div class="bar-top"><span>Energy and emissions data</span><span>82%</span></div><div class="track"><div class="fill gold" style="--w:82%"></div></div></div>
+        <div class="bar-row"><div class="bar-top"><span>IT handbook and service desk</span><span>94%</span></div><div class="track"><div class="fill blue" style="--w:94%"></div></div></div>
+      </section>
+
+      <section class="glass info-card reveal" aria-label="Pilot measurement target infographic">
+        <h3>Pilot measurement target</h3>
+        <p class="sub">The 30 day pilot is judged against targets agreed before it starts, using 100 test questions.</p>
+        <div class="donut-wrap">
+          <div class="donut" role="img" aria-label="Donut chart showing a pilot target of 90 percent citation accuracy">
+            <svg width="210" height="210" viewBox="0 0 210 210" aria-hidden="true">
+              <defs><linearGradient id="donutGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.6" stop-color="#2dd4bf"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
+              <circle class="ring" cx="105" cy="105" r="85"></circle>
+              <circle class="arc" cx="105" cy="105" r="85"></circle>
+            </svg>
+            <div class="donut-centre"><b>90%</b><span>citation accuracy<br>pilot target</span></div>
+          </div>
+          <div class="legend">
+            <div><i style="background:var(--cyan)"></i><span>100 test questions<small>Agreed with the pilot team in week 1</small></span></div>
+            <div><i style="background:var(--teal)"></i><span>50 to 100 approved documents<small>One team, access rules agreed in writing</small></span></div>
+            <div><i style="background:var(--gold)"></i><span>Measured report in week 4<small>Accuracy, citations, escalation and time saved</small></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="glass info-card reveal kpi-bars" aria-label="Pilot key performance indicator targets">
+      <h3>Pilot KPI targets, agreed before the pilot starts</h3>
+      <p class="sub">Targets for the 30 day pilot, not results. The week 4 report states the measured figure against each target.</p>
+      <div class="bar-row"><div class="bar-top"><span>Answer accuracy target</span><span>90%</span></div><div class="track"><div class="fill" style="--w:90%"></div></div></div>
+      <div class="bar-row"><div class="bar-top"><span>Citation accuracy target</span><span>95%</span></div><div class="track"><div class="fill green" style="--w:95%"></div></div></div>
+      <div class="bar-row"><div class="bar-top"><span>Correct escalation target, sensitive requests to a human</span><span>100%</span></div><div class="track"><div class="fill gold" style="--w:100%"></div></div></div>
+      <div class="bar-row"><div class="bar-top"><span>Staff time saved, measured against the current manual search</span><span>target 40%</span></div><div class="track"><div class="fill blue" style="--w:40%"></div></div></div>
+      <p class="info-note"><b>Honesty note.</b> This showcase runs on dummy data only. No HHG, council, government or client documents are used, and no client result is claimed.</p>
+    </section>
+
     <section class="pilot" id="pilot">
       <div>
         <h2>Suggested 30 day pilot for HHG</h2>
@@ -284,6 +411,12 @@ document.querySelectorAll('[data-count]').forEach(el=>{
 fetch('/api/health').then(r=>r.json()).then(d=>{
   document.getElementById('health').textContent=d.status==='ok'?'Live service healthy, dummy data only':'Demo service status unknown';
 }).catch(()=>{document.getElementById('health').textContent='Offline showcase mode, dummy data only'});
+document.body.classList.add('js');
+const revealEls=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.18});
+  revealEls.forEach(el=>io.observe(el));
+}else{revealEls.forEach(el=>el.classList.add('in'))}
 window.addEventListener('load',()=>setTimeout(()=>ask(document.getElementById('q').value),500));
 </script>
 </body>
