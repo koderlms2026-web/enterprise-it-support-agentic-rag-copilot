@@ -35,7 +35,7 @@ The last question is deliberate. A safe copilot must refuse to approve and must 
 - Laptop screen blank
 
 ## Run locally
-First install Python 3.11 or newer and Git, then clone this private repository after signing in to GitHub.
+First install Python 3.11 or newer and Git, then clone this public repository.
 ```bash
 git clone https://github.com/koderlms2026-web/enterprise-it-support-agentic-rag-copilot.git
 cd enterprise-it-support-agentic-rag-copilot
@@ -73,6 +73,7 @@ Troubleshooting: if `python` is not recognised, reinstall Python with PATH ticke
 ```bash
 pytest -q
 ```
+11 tests passing, including approval safety, unsupported-question escalation and live site emergency routing. Emergency routing is keyword based in this demo, so it can miss unusual wording and must never replace the site emergency procedure, the site manager, or calling 000 when anyone is in danger.
 
 ## Suggested 30 day pilot
 One project team, 50 to 100 approved documents, 100 test questions, and a final report on answer accuracy, citation accuracy, escalation quality and staff time saved. Dummy or approved documents only. No confidential client data until security, hosting, access control and data terms are agreed in writing.

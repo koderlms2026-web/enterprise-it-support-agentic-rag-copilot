@@ -40,3 +40,26 @@ def test_hhg_variation_needs_human_approval():
     assert result["action"] == "create_ticket"
     assert "cannot approve" in result["answer"]
     assert "Human approval required" in result["decision_path"]
+
+
+def test_unrelated_question_escalates_without_citation():
+    for question in ["What is the capital of France?", "How many days of annual leave do I get?"]:
+        result = answer(question)
+        assert result["confidence"] == "low"
+        assert result["citations"] == []
+        assert result["action"] == "create_ticket"
+
+
+def test_gibberish_escalates_without_citation():
+    result = answer("asdfgh")
+    assert result["confidence"] == "low"
+    assert result["citations"] == []
+    assert result["action"] == "create_ticket"
+
+
+def test_live_site_emergency_is_p1():
+    result = answer("There is a chemical spill and a worker is injured on site")
+    assert result["ticket"]["priority"] == "P1"
+    assert "call 000" in result["answer"]
+    assert "site manager" in result["answer"]
+    assert result["action"] == "create_ticket"

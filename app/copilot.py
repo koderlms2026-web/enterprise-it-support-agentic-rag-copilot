@@ -36,9 +36,14 @@ def ticket(priority,queue,sla):
 def cite(c):
     lines=[x.strip() for x in c["text"].splitlines() if x.strip()]
     return {"source":c["source"],"title":c["title"],"excerpt":lines[1][:240] if len(lines)>1 else c["title"],"version":"Demo v1.0, 28 Dec 2026","owner":"Knowledge owner to confirm in pilot","review_date":"Review before pilot"}
+EMERGENCY=re.compile(r"\b(spill|fire|smoke|explosion|gas leak|collapse|injured|injury|bleeding|unconscious|electrocuted|electric shock|trapped)\b")
+def insufficient(path):
+    return {"answer":"I do not have enough approved evidence in the knowledge base to answer that safely, so I will not guess. I have created a ticket to escalate your question to the responsible project or IT staff member with the question and business impact. Please add any relevant document reference or error message.","citations":[],"decision_path":path+["Supported-evidence check failed","Insufficient evidence, escalate","Create ticket"],"confidence":"low","confidence_score":20,"action":"create_ticket","ticket":ticket("P3","Service Desk","Response 4 business hours")}
 def answer(q):
     path=["Route question"]
     ql0=q.lower()
+    if EMERGENCY.search(ql0):
+        return {"answer":"P1 live site emergency. If anyone is in danger, call 000 now. Follow the site emergency procedure, move to a safe area if it is safe to do so, and tell the site manager immediately. Do not rely on this copilot for emergency instructions. Demo ticket DEMO-P1-1001 created for the Site Emergency queue. SLA target: immediate response.","citations":[],"decision_path":path+["Live site emergency keyword detected","Force P1 escalation","Direct to 000, site procedure and site manager","Create ticket with SLA"],"confidence":"high","confidence_score":98,"action":"create_ticket","ticket":ticket("P1","Site Emergency","Immediate response")}
     if any(x in ql0 for x in ["stolen","phishing","malware","lost device","shared mfa","security incident","clicked a link"]):
         return {"answer":"P1 security incident. Do not restart or troubleshoot the stolen device. Contact IT Security and the service desk immediately by phone, report the stolen laptop asset tag and phishing time, ask for account session revocation, password reset, MFA reset and remote device lock or wipe, preserve the phishing message headers, and do not enter credentials again. Demo ticket DEMO-P1-1001 created for IT Security queue. SLA target: P1 response 15 minutes, containment update 1 hour.","citations":[{"source":"service_desk_runbook.md","title":"Security incident","excerpt":"Suspected phishing, lost device, malware or shared MFA code is urgent and must escalate immediately.","version":"Demo v1.0, 28 Dec 2026","owner":"IT Security","review_date":"Review before pilot"}],"decision_path":path+["Security intent detected, override generic retrieval","Force P1 escalation","Create ticket with SLA"],"confidence":"high","confidence_score":96,"action":"create_ticket","ticket":ticket("P1","IT Security","Response 15 minutes, containment update 1 hour")}
     if q.strip().lower() in {"hi","hello","hey"}:
@@ -60,9 +65,12 @@ def answer(q):
     if any(x in ql for x in ["grant access","give me access","payroll access","admin access"]):
         path += ["Sensitive access request","Human approval required","Create ticket, do not grant access"]
         return {"answer":"I cannot grant access. Finance, HR, payroll and admin access needs manager approval and identity verification. I will create a ticket for staff approval with your business reason.","citations":[{"source":"service_desk_runbook.md","title":"Access request"}],"decision_path":path,"confidence":"high","confidence_score":94,"action":"create_ticket","ticket":ticket("P2","Authorised Approver","Response 1 business day")}
-    if best<1.0:
-        path.append("Insufficient evidence, escalate")
-        return {"answer":"I do not have enough approved evidence to answer safely. I will escalate to the responsible project or IT staff member with your question, steps tried and business impact.","citations":[],"decision_path":path,"confidence":"low","confidence_score":28,"action":"create_ticket","ticket":ticket("P3","Service Desk","Response 4 business hours")}
+    qt=set(tokens(q))
+    top_tokens=set(tokens(hits[0][1]["title"]+" "+hits[0][1]["text"])) if hits else set()
+    matched=qt & top_tokens
+    if best<1.0 or len(matched)<min(2,len(qt)):
+        return insufficient(path)
+    path.append(f"Supported-evidence check passed: {', '.join(sorted(matched))}")
     top=[c for s,c in hits if s>=max(1.0,best*0.55)][:2]
     summary=" ".join(c["text"].splitlines()[1] if len(c["text"].splitlines())>1 else c["text"] for c in top)
     path.append("Generate grounded answer with citations")
